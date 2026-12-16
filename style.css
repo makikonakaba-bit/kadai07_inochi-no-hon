@@ -14,6 +14,19 @@ h2 { font-size: 22px; line-height: 1.5; margin: 0 0 8px; }
 p { margin: 0; }
 .note { font-size: 14px; color: #5f6472; }
 
+/* イノチAIのロゴと名前 */
+@font-face {
+  font-family: "MOBO";
+  src: url("fonts/MOBO.otf") format("opentype");
+  font-display: swap;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 44px; height: auto; }
+.brand span { font-family: "MOBO", sans-serif; font-size: 24px; color: #2c4a73; letter-spacing: .06em; }
+.cover .brand { justify-content: center; gap: 16px; margin-bottom: 32px; }
+.cover .brand img { width: 88px; }
+.cover .brand span { font-size: 48px; }
+
 /* 物語をえらぶ画面のカード */
 article {
   margin: 20px 0; padding: 22px 24px;
@@ -48,3 +61,4 @@ header button { margin: 0; }
   section { break-inside: avoid; }
   .chapter { break-after: avoid; }
 }
+

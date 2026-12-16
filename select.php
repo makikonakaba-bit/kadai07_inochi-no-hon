@@ -33,8 +33,10 @@ $pdo = db_conn();
   </header>
   <main>
     <div class="cover">
-      <p>いのちの対話</p>
-      <h1>イノチの本</h1>
+      <div class="brand">
+        <img src="img/logo.png" alt="イノチAIのロゴ">
+        <span>イノチAI</span>
+      </div>
       <p>Book of Life</p>
       <p class="name"><?= h($name) ?></p>
     </div>

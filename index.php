@@ -21,7 +21,11 @@ $in_book = $stmt->fetchAll(PDO::FETCH_COLUMN);
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+    <header>
+    <div class="brand">
+      <img src="img/logo.png" alt="イノチAIのロゴ">
+      <span>イノチAI</span>
+    </div>
     <h1>人生の物語をえらぶ</h1>
     <a href="select.php">エンディングノートをひらく</a>
   </header>
