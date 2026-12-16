@@ -42,17 +42,21 @@ $pdo = db_conn();
     <h2 class="chapter">人生の物語</h2>
     <?php
       // 4. ループ処理で、選んだ物語を1つずつ表示
+         $count = 0;
    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $story = $stories[$row['story_id']];
         echo '<section>';
         echo '<p class="day">' . h($story['day']) . '</p>';
         echo '<h3>' . h($story['title']) . '</h3>';
         echo '<p>' . nl2br(h($story['body'])) . '</p>';
-        echo '</section>';
+               echo '</section>';
+        $count++;
       }
 
+      if ($count === 0) {
+        echo '<p class="note">まだ物語がえらばれていません。</p>';
+      }
     ?>
-
     <h2 class="chapter">エンディングノート</h2>
     <?php foreach ($notes as $title => $body) { ?>
       <section>
