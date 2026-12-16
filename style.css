@@ -1,0 +1,50 @@
+/* しずくの画面に合わせた見た目 */
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: #1b2a4e;
+  background: linear-gradient(125deg, #f7e8c3, #f8f3ea 35%, #f8e6dc 70%, #eceeea);
+  font: 18px/2 "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+}
+header, main { max-width: 760px; margin: 0 auto; background: #fff; padding: 28px; }
+header { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; padding-bottom: 8px; }
+header a { color: #1b2a4e; text-underline-offset: 4px; }
+main { padding-top: 8px; }
+h1 { font-size: 32px; line-height: 1.4; margin: 0; }
+h2 { font-size: 22px; line-height: 1.5; margin: 0 0 8px; }
+p { margin: 0; }
+.note { font-size: 14px; color: #5f6472; }
+
+/* 物語をえらぶ画面のカード */
+article {
+  margin: 20px 0; padding: 22px 24px;
+  background: linear-gradient(160deg, #fffefa, #fcf3e2);
+  border: 1px solid #ecdcaa; border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(90, 70, 20, .08);
+}
+.day { font: 15px/1.8 "Yu Gothic", "Hiragino Sans", "Noto Sans CJK JP", sans-serif; letter-spacing: .14em; color: #76590f; }
+
+/* ボタン */
+button, .done { display: block; width: fit-content; margin: 14px auto 0; padding: 6px 26px; font: 17px/2 "Yu Gothic", "Hiragino Sans", "Noto Sans CJK JP", sans-serif; border-radius: 99px; }
+button { background: #fff; color: #1b2a4e; border: 1px solid #cdbf9a; cursor: pointer; }
+button:hover { background: #fbf1d9; }
+.done { background: #1b2a4e; color: #fff; }
+
+/* イノチの本の画面：本物のPDFに合わせた見た目 */
+.cover { text-align: center; padding: 48px 0 64px; letter-spacing: .12em; }
+.cover h1 { font-size: 42px; font-weight: 400; letter-spacing: .2em; color: #2c4a73; }
+.cover .name { font-size: 24px; margin-top: 36px; color: #2c4a73; }
+.chapter { font-size: 26px; font-weight: 400; letter-spacing: .14em; color: #2c4a73; border-bottom: 2px solid #2c4a73; padding-bottom: 8px; margin: 40px 0 24px; }
+section { border-left: 4px solid #c9c2ae; padding: 4px 0 4px 22px; margin: 0 0 36px; }
+h3 { font-size: 21px; line-height: 1.5; margin: 0 0 8px; }
+header button { margin: 0; }
+
+/* PDFにするとき */
+@page { size: A4; margin: 20mm; }
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  .no-print { display: none; }
+  header, main { max-width: none; padding: 0; }
+  .cover { height: 240mm; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0; break-after: page; }
+  section { break-inside: avoid; }
+  .chapter { break-after: avoid; }
+}
